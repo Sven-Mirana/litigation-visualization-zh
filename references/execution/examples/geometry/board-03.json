@@ -1,0 +1,26 @@
+{
+  "schema": "lv4.geometry/v0.1",
+  "view_id": "board-03",
+  "type": "flowchart",
+  "canvas": {"w": 340, "h": 656},
+  "nodes": [
+    {"id": "start", "shape": "start", "x": 154, "y": 24, "w": 12, "h": 12},
+    {"id": "n-S001", "ref": "S001", "shape": "rect", "x": 40, "y": 60, "w": 240, "h": 60, "label_ref": "S001.label"},
+    {"id": "n-S002", "ref": "S002", "shape": "rect", "x": 40, "y": 152, "w": 240, "h": 60, "label_ref": "S002.label"},
+    {"id": "n-S003", "ref": "S003", "shape": "rect", "x": 40, "y": 244, "w": 240, "h": 60, "label_ref": "S003.label"},
+    {"id": "n-S004", "ref": "S004", "shape": "rect", "x": 40, "y": 336, "w": 240, "h": 60, "label_ref": "S004.label"},
+    {"id": "n-S005", "ref": "S005", "shape": "rect", "x": 40, "y": 428, "w": 240, "h": 60, "label_ref": "S005.label"},
+    {"id": "n-S006", "ref": "S006", "shape": "rect", "x": 40, "y": 520, "w": 240, "h": 60, "label_ref": "S006.label"},
+    {"id": "end", "shape": "end", "x": 150, "y": 612, "w": 20, "h": 20}
+  ],
+  "edges": [
+    {"id": "p-start", "from": "start", "to": "n-S001", "points": [[160, 36], [160, 60]]},
+    {"id": "o-S001-S002", "from": "n-S001", "to": "n-S002", "points": [[160, 120], [160, 152]]},
+    {"id": "o-S002-S003", "from": "n-S002", "to": "n-S003", "points": [[160, 212], [160, 244]]},
+    {"id": "o-S003-S004", "from": "n-S003", "to": "n-S004", "points": [[160, 304], [160, 336]]},
+    {"id": "o-S004-S005", "from": "n-S004", "to": "n-S005", "points": [[160, 396], [160, 428]]},
+    {"id": "o-S005-S006", "from": "n-S005", "to": "n-S006", "points": [[160, 488], [160, 520]]},
+    {"id": "o-S003-S005", "from": "n-S003", "to": "n-S005", "points": [[280, 274], [312, 274], [312, 458], [280, 458]]},
+    {"id": "p-end", "from": "n-S006", "to": "end", "points": [[160, 580], [160, 612]]}
+  ]
+}

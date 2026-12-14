@@ -84,6 +84,13 @@
     "source_tree_sha256": "3c1e91c48708a1604b995d2c15dc76c6a9a7660e9725f204994ac2c4e3b709f2",
     "technical_freeze_sha256": "d276ad86755da057f8195224791913440783b4d1ed4fd128795e058da24f8184"
   },
+  "rc6_update": {
+    "base_commit": "bf21ee7d1949604be3ffe3ee912936a8103586cc",
+    "execution_files": 87,
+    "execution_pins": "c2080ed4c2c072e99814e39ddda00ce59354b52ad376724ccfe29906f0c94b1f",
+    "production_files": 22,
+    "production_pins": "5a7d1b9d8e2d99f9018157db0f3a00a34be11fc296737693683585435f400436"
+  },
   "remote_write_performed_during_build": false,
   "schema": "litigation-visualization.public-source-binding/v4",
   "source_absolute_paths_archived": false,
@@ -112,5 +119,5 @@
     "references/contracts/confirmation-receipt-v1.schema.json": "0870b368497ca1b96b7568846d8b628ded2ed53e4d2e002929f86cc521c39991",
     "references/contracts/failure-receipt-v1.schema.json": "076c0c6b556f3890eadff6786be4b0cac772a6d00fe895e6f459d120171a55bf"
   },
-  "version": "2026.10.12-r3-real-case-gpl3"
+  "version": "2026.12.14-rc.6"
 }

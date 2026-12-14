@@ -1,0 +1,216 @@
+{
+  "schema": "lv4.selection/v0.1",
+  "case_id": "example-2099-01",
+  "fact_table_version": "v1",
+  "audiences": {
+    "judge": {
+      "who": "示例区人民法院执行法官及刑事审判庭承办法官（合成样例）",
+      "task": "核对执行进程、拒执线索移送依据和要件证据",
+      "views": [
+        {
+          "view_id": "judge-01",
+          "type": "timeline",
+          "title_ref": "TITLE:enforcement_timeline",
+          "one_sentence_task": "帮法官一眼看清从判决到移送公安的先后",
+          "barrier": "十几个日期散在十几份文书里，分属四个案号；挖掘机被开走只知道一个区间",
+          "core_element": "时间",
+          "why_not_text": "日期间隔和区间用文字列不清",
+          "record_ids": ["E002", "E003", "E004", "E005", "E024", "E006", "E007", "E008", "E009", "E010", "E026", "E025", "E021", "E022", "E012", "C001", "C002", "C003", "C004"],
+          "emphasis": ["E007", "E012"],
+          "excluded": [
+            {"record_ids": ["E020"], "reason": "受众不宜", "note": "律师陈述，未见文书，不进法官版"},
+            {"record_ids": ["E001"], "reason": "与目的无关", "note": "起诉日期对执行进程不是争点"},
+            {"record_ids": ["F001", "F002", "F003"], "reason": "另图承载", "note": "资金流向见客户版桑基图和作战板关系图"},
+            {
+              "record_ids": ["E013", "E014", "E015", "E023", "E016", "E017", "E018", "E019"],
+              "reason": "另图承载",
+              "note": "移送公安之后的刑事程序见时序图 judge-03"
+            }
+          ]
+        },
+        {
+          "view_id": "judge-02",
+          "type": "trace_matrix",
+          "title_ref": "TITLE:refusal_elements_trace",
+          "one_sentence_task": "帮法官逐项核对拒执罪要件有无证据",
+          "barrier": "要件、命题、证据、缺口四层对应关系靠翻卷宗才能对上",
+          "core_element": "争点",
+          "why_not_text": "四层对应用矩阵最直观",
+          "record_ids": ["L001", "K001", "K002", "K003", "Q001", "Q002", "Q003", "Q006", "Q004", "V001", "V002", "V003", "V004", "V005", "V006", "G001"],
+          "emphasis": ["G001"],
+          "excluded": [{"record_ids": ["Q005"], "reason": "受众不宜", "note": "推断（只有先后、未见送达回证），不进法官版"}]
+        },
+        {
+          "view_id": "judge-03",
+          "type": "sequence",
+          "title_ref": "TITLE:criminal_sequence",
+          "one_sentence_task": "帮法官看清法院、公安、检察院之间的移送往来",
+          "barrier": "三家机关的文书互相引用，往来顺序不直观",
+          "core_element": "程序",
+          "why_not_text": "多方往来用时序图比文字清楚",
+          "record_ids": ["P004", "P005", "P006", "P002", "E012", "E013", "E014", "E015", "E023", "E016", "E017", "E018", "E019"],
+          "emphasis": [],
+          "excluded": []
+        },
+        {
+          "view_id": "judge-04",
+          "type": "swimlane",
+          "title_ref": "TITLE:agency_swimlane",
+          "one_sentence_task": "帮法官看清各机关分别办了哪些环节",
+          "barrier": "同一案件在法院、公安、检察院之间来回",
+          "core_element": "程序",
+          "why_not_text": "泳道能同时表达谁做和先后",
+          "record_ids": ["P004", "P005", "P006", "E003", "E007", "E009", "E010", "E012", "E013", "E016", "E017", "E019"],
+          "emphasis": [],
+          "excluded": [
+            {
+              "record_ids": ["E004", "E005", "E006", "E024"],
+              "reason": "另图承载",
+              "note": "执行中的具体措施见时间线 judge-01"
+            },
+            {
+              "record_ids": ["P001", "E008"],
+              "reason": "与目的无关",
+              "note": "申请执行人不是办案机关；追加申请见时间线 judge-01"
+            }
+          ]
+        }
+      ],
+      "text_only": [{"topic": "案件受理费负担", "reason": "一句话能说清，不必画图"}]
+    },
+    "client": {
+      "who": "甲机械公司法定代表人及贵司对接部门（合成样例）",
+      "task": "了解到位金额、尚欠金额、钱和挖掘机的去向、关键期限",
+      "views": [
+        {
+          "view_id": "client-01",
+          "type": "gantt",
+          "title_ref": "TITLE:periods_gantt",
+          "one_sentence_task": "帮客户看清冻结、查封、取保、缓刑各期间的起止",
+          "barrier": "期间起止散在不同文书，有的要推算，挖掘机被开走的时间只有区间",
+          "core_element": "时间",
+          "why_not_text": "期间重叠关系用条形图更直观",
+          "record_ids": ["T001", "T004", "E025", "T003", "T002"],
+          "emphasis": [],
+          "excluded": []
+        },
+        {
+          "view_id": "client-02",
+          "type": "waterfall",
+          "title_ref": "TITLE:debt_waterfall",
+          "one_sentence_task": "帮客户看懂尚欠金额是怎么算出来的",
+          "barrier": "本金、受理费、利息、已到位金额加加减减容易算错",
+          "core_element": "数据",
+          "why_not_text": "加减过程用瀑布图一目了然",
+          "record_ids": ["M001", "M003", "M011", "M002", "M004", "M005"],
+          "emphasis": ["M005"],
+          "excluded": [{"record_ids": ["M010"], "reason": "superseded", "note": "初算口径已被取代"}]
+        },
+        {
+          "view_id": "client-03",
+          "type": "sankey",
+          "title_ref": "TITLE:transfer_sankey",
+          "one_sentence_task": "帮客户看清八万元从哪来、到哪去",
+          "barrier": "流水和笔录里的金额要对着看",
+          "core_element": "流向",
+          "why_not_text": "分流关系用桑基图最直观",
+          "record_ids": ["F001", "F002", "F003", "M006", "M007", "M008", "P003", "P002", "P007", "P008"],
+          "emphasis": [],
+          "excluded": [{"record_ids": ["F004", "P011"], "reason": "受众不宜", "note": "法院调取材料和第三人隐私不进对外版"}]
+        },
+        {
+          "view_id": "client-04",
+          "type": "orgchart",
+          "title_ref": "TITLE:whole_case_asset",
+          "one_sentence_task": "帮客户看清挖掘机牵涉哪几个案件",
+          "barrier": "查封、现场查看、刑事判决分在三个案号里",
+          "core_element": "关系",
+          "why_not_text": "一物多案用标的物居中的图最清楚",
+          "record_ids": ["A001", "C002", "C004", "C005", "R009", "R010", "R011"],
+          "emphasis": ["A001"],
+          "excluded": []
+        }
+      ],
+      "text_only": [{"topic": "下一步调查令申请", "reason": "属于行动清单，写成文字更好执行"}]
+    },
+    "board": {
+      "who": "庚律师及团队（合成样例）",
+      "task": "全案研判：关系、交集、流程与状态，找缺口",
+      "views": [
+        {
+          "view_id": "board-01",
+          "type": "relation",
+          "title_ref": "TITLE:party_relations",
+          "one_sentence_task": "帮团队看清各方关系和资金去向",
+          "barrier": "关系散在多份文书、律师口述和法院调取材料里",
+          "core_element": "关系",
+          "why_not_text": "多方关系网用图更直观",
+          "record_ids": ["P001", "P002", "P003", "P007", "P008", "P009", "P011", "R001", "R002", "R003", "R005", "R006", "R008", "F002", "F003", "F004", "M007", "M008"],
+          "emphasis": [],
+          "excluded": []
+        },
+        {
+          "view_id": "board-02",
+          "type": "venn",
+          "title_ref": "TITLE:case_party_venn",
+          "one_sentence_task": "帮团队看清哪些当事人横跨几个案件",
+          "barrier": "当事人在执行、追加、刑事案件里身份交叉",
+          "core_element": "关系",
+          "why_not_text": "交集用维恩图最直观",
+          "record_ids": ["C002", "C003", "C005", "P001", "P002", "P003", "P006"],
+          "emphasis": [],
+          "excluded": []
+        },
+        {
+          "view_id": "board-03",
+          "type": "flowchart",
+          "title_ref": "TITLE:enforcement_flowchart",
+          "one_sentence_task": "帮团队对照执行主线看本案走到哪一步",
+          "barrier": "主线阶段多，哪些走过、哪些可以跳过不直观",
+          "core_element": "程序",
+          "why_not_text": "流程用流程图比文字清楚",
+          "record_ids": ["S001", "S002", "S003", "S004", "S005", "S006"],
+          "emphasis": [],
+          "excluded": []
+        },
+        {
+          "view_id": "board-04",
+          "type": "state",
+          "title_ref": "TITLE:case_state",
+          "one_sentence_task": "帮团队看清执行案件状态如何变化",
+          "barrier": "立案、查控、终本、恢复、移送之间的状态转换",
+          "core_element": "程序",
+          "why_not_text": "状态转换用状态图最直观",
+          "record_ids": ["S001", "S003", "S005", "S006", "S007", "E005", "E007", "E010", "E012"],
+          "emphasis": [],
+          "excluded": []
+        },
+        {
+          "view_id": "board-05",
+          "type": "timeline",
+          "title_ref": "TITLE:enforcement_timeline",
+          "one_sentence_task": "帮团队把律师陈述、尚未核实的进展和文书记载的节点放在一起看",
+          "barrier": "约谈只有律师陈述、没有文书，散在团队记录里",
+          "core_element": "时间",
+          "why_not_text": "要和文书记载的节点比先后",
+          "record_ids": ["E002", "E003", "E004", "E005", "E024", "E006", "E007", "E008", "E009", "E010", "E026", "E025", "E021", "E022", "E012", "C001", "C002", "C003", "C004", "E020"],
+          "emphasis": ["E020"],
+          "excluded": []
+        },
+        {
+          "view_id": "board-06",
+          "type": "trace_matrix",
+          "title_ref": "TITLE:refusal_elements_trace",
+          "one_sentence_task": "帮团队对照拒执罪要件，连同尚未核实的推断一起看",
+          "barrier": "推断只有先后、没有送达回证，要和要件、证据放在一起判断还缺什么",
+          "core_element": "争点",
+          "why_not_text": "四层对应用矩阵最直观",
+          "record_ids": ["L001", "K001", "K002", "K003", "Q001", "Q002", "Q003", "Q006", "Q004", "V001", "V002", "V003", "V004", "V005", "V006", "G001", "Q005"],
+          "emphasis": ["Q005"],
+          "excluded": []
+        }
+      ],
+      "text_only": [{"topic": "律师陈述的核实计划", "reason": "属于待办事项，列表更清楚"}]
+    }
+  }
+}

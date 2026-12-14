@@ -1,0 +1,185 @@
+{
+  "schema": "lv4.chrome/v0.1",
+  "note": "固定用语表：只放不含案件事实的通用词（图例状态词、坐标单位、审阅稿、固定标题等）。键名为 分组.名称；值里不得出现数字、案号、日期、金额或当事人名称。改动要经 root 同意。",
+  "status": {
+    "confirmed": "文书支持",
+    "party_claim": "当事人主张（有文书）",
+    "team_analysis": "团队分析表所载",
+    "transfer_opinion": "移送机关意见",
+    "statement": "律师陈述，未见文书",
+    "unknown": "未知",
+    "disputed": "有争议",
+    "inference": "推断",
+    "gap": "缺口"
+  },
+  "legend": {
+    "title": "图例",
+    "status": "事实状态",
+    "role": "主体角色",
+    "category": "对象类别",
+    "time_order": "箭头仅表示时间先后",
+    "asset_link": "未标注连线：涉及标的物"
+  },
+  "review": {
+    "draft": "审阅稿",
+    "not_final": "仅供审阅，不作证据使用",
+    "unconfirmed": "事实未确认",
+    "court_obtained": "法院依法调取的相关材料"
+  },
+  "date": {
+    "unknown": "日期未知",
+    "unknown_group": "日期未知的事项（不排先后）",
+    "as_of": "截至",
+    "after": "以后",
+    "before": "以前"
+  },
+  "unit": {
+    "yuan": "元",
+    "amount_yuan": "金额（元）",
+    "unit_yuan": "单位：元",
+    "day": "日",
+    "month": "月",
+    "year": "年"
+  },
+  "axis": {
+    "time": "时间",
+    "amount": "金额"
+  },
+  "sep": {
+    "none": "",
+    "space": " ",
+    "to": "至",
+    "colon": "：",
+    "comma": "，",
+    "pause": "、",
+    "slash": "／",
+    "dot": "·",
+    "dash": "—"
+  },
+  "role": {
+    "applicant": "申请执行人",
+    "respondent": "被执行人",
+    "court_enforce": "执行法院",
+    "court_trial": "审判法院",
+    "police": "公安机关",
+    "procuratorate": "检察院",
+    "third_party": "案外人",
+    "lawyer": "代理律师",
+    "bank": "银行",
+    "other": "其他主体"
+  },
+  "kind": {
+    "party": "主体",
+    "case": "案件",
+    "document": "文书",
+    "event": "事件",
+    "relation": "关系",
+    "amount": "金额",
+    "flow": "资金流向",
+    "period": "期间",
+    "element": "要件",
+    "proposition": "事实命题",
+    "evidence": "证据",
+    "stage": "阶段",
+    "legal_rule": "法条",
+    "gap": "缺口",
+    "asset": "标的物"
+  },
+  "matrix": {
+    "element": "要件",
+    "proposition": "事实命题",
+    "evidence": "证据",
+    "gap": "缺口",
+    "none": "未见证据",
+    "legal_rule": "法条依据",
+    "support": "支持",
+    "contra": "反证",
+    "next_step": "下一步"
+  },
+  "flow": {
+    "start": "开始",
+    "end": "结束"
+  },
+  "waterfall": {
+    "start": "起点",
+    "end": "余额",
+    "increase": "增加",
+    "decrease": "减少",
+    "total": "合计"
+  },
+  "sankey": {
+    "source": "来源",
+    "via": "经手",
+    "target": "去向"
+  },
+  "source": {
+    "heading": "出处",
+    "page_prefix": "第",
+    "page_suffix": "页",
+    "quote": "原文",
+    "document": "文书",
+    "case_no": "案号",
+    "none": "无来源文书"
+  },
+  "board": {
+    "filter": "按事实状态显示",
+    "zoom_in": "放大",
+    "zoom_out": "缩小",
+    "reset": "复原",
+    "provenance": "出处",
+    "show_all": "全部显示",
+    "version": "事实表版本",
+    "status": "状态",
+    "flags": "标记",
+    "asserted_by": "陈述人",
+    "reason": "说明",
+    "missing": "缺少",
+    "next_step": "下一步",
+    "conflicts": "与之冲突",
+    "premises": "推断前提",
+    "derived_from": "计算依据",
+    "context": "相关记录",
+    "confirm_note": "确认说明",
+    "confidential": "保密：法院调取材料，仅限本案",
+    "privacy": "保密：仅限本案"
+  },
+  "flag": {
+    "ocr_corrected": "识别更正",
+    "short_form": "简称",
+    "lawyer_statement": "律师陈述",
+    "date_approx": "日期约略",
+    "needs_confirmation": "待确认",
+    "derived_value": "计算所得",
+    "cross_case": "跨案引用",
+    "privacy_minimized": "隐私处理",
+    "court_obtained": "法院调取",
+    "privacy_restricted": "保密限制",
+    "computed": "计算所得（可复算）"
+  },
+  "title": {
+    "enforcement_timeline": "执行进程时间线",
+    "enforcement_mainline": "执行主线",
+    "refusal_elements_trace": "拒执罪要件与证据对照",
+    "refusal_elements_trace_1": "拒执罪要件与证据对照（一）",
+    "refusal_elements_trace_2": "拒执罪要件与证据对照（二）",
+    "criminal_sequence": "拒执移送与刑事程序时序",
+    "agency_swimlane": "各机关办理环节",
+    "periods_gantt": "关键期间",
+    "debt_waterfall": "执行标的构成与余额",
+    "transfer_sankey": "款项流向",
+    "control_orgchart": "被执行人股权与任职",
+    "party_relations": "当事人关系",
+    "case_party_venn": "各案当事人交集",
+    "enforcement_flowchart": "执行程序流程",
+    "case_state": "执行案件状态变化",
+    "asset_disposal": "财产处置专项",
+    "case_hierarchy": "案件层级",
+    "whole_case_asset": "全案标的物关联图"
+  },
+  "audience": {
+    "judge": "法官版",
+    "client": "客户版",
+    "board": "律师作战板",
+    "client_contact": "贵司对接部门"
+  }
+}

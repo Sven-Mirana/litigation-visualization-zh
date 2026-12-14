@@ -1,0 +1,21 @@
+{
+  "schema": "lv4.geometry/v0.1",
+  "view_id": "board-04",
+  "type": "state",
+  "canvas": {"w": 1230, "h": 364},
+  "nodes": [
+    {"id": "start", "shape": "start", "x": 32, "y": 85, "w": 14, "h": 14},
+    {"id": "n-S001", "ref": "S001", "shape": "round", "x": 80, "y": 60, "w": 220, "h": 64, "label_ref": "S001.label"},
+    {"id": "n-S003", "ref": "S003", "shape": "round", "x": 500, "y": 60, "w": 220, "h": 64, "label_ref": "S003.label"},
+    {"id": "n-S005", "ref": "S005", "shape": "round", "x": 920, "y": 60, "w": 220, "h": 64, "label_ref": "S005.label"},
+    {"id": "n-S006", "ref": "S006", "shape": "round", "x": 920, "y": 260, "w": 220, "h": 64, "label_ref": "S006.label"},
+    {"id": "n-S007", "ref": "S007", "shape": "round", "x": 500, "y": 260, "w": 220, "h": 64, "label_ref": "S007.label"}
+  ],
+  "edges": [
+    {"id": "p-start", "from": "start", "to": "n-S001", "points": [[46, 92], [80, 92]]},
+    {"id": "t-E005", "ref": "E005", "from": "n-S001", "to": "n-S003", "points": [[300, 92], [500, 92]], "label_ref": ["E005.detail.date|date", "E005.detail.action"], "joiner": "sep.space", "label_box": [306, 64, 188, 20]},
+    {"id": "t-E007", "ref": "E007", "from": "n-S003", "to": "n-S005", "points": [[720, 92], [920, 92]], "label_ref": ["E007.detail.date|date", "E007.detail.action"], "joiner": "sep.space", "label_box": [726, 44, 188, 40]},
+    {"id": "t-E010", "ref": "E010", "from": "n-S005", "to": "n-S006", "points": [[1030, 124], [1030, 260]], "label_ref": ["E010.detail.date|date", "E010.detail.action"], "joiner": "sep.space", "label_box": [1038, 182, 176, 20]},
+    {"id": "t-E012", "ref": "E012", "from": "n-S006", "to": "n-S007", "points": [[920, 292], [720, 292]], "label_ref": ["E012.detail.date|date", "E012.detail.action"], "joiner": "sep.space", "label_box": [726, 264, 188, 20]}
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "lv4.style/v0.1",
+  "name": "editorial",
+  "title_font": "serif",
+  "note": "编辑风（v0.2 简约版，供作战板）：暖白纸色底、深墨线与暖石中性灰阶、单一克制朱砂砖红强调被执行人（申请执行人配低饱和墨青）、少框少底色、无阴影、标题用衬线中文字体栈。颜色只区分主体角色或对象类别；事实状态全靠线型＋标注词，转灰度七种状态两两可分。",
+  "fonts": {
+    "sans": ["PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "sans-serif"],
+    "serif": ["Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", "serif"]
+  },
+  "pptx_fonts": {
+    "sans": {"latin": "Microsoft YaHei", "ea": "Microsoft YaHei"},
+    "serif": {"latin": "SimSun", "ea": "SimSun"}
+  },
+  "sizes": {
+    "title": 21,
+    "subtitle": 16,
+    "node": 14,
+    "label": 13,
+    "small": 12,
+    "tag": 12,
+    "tick": 12,
+    "legend": 12,
+    "min": 12
+  },
+  "line_height": 1.5,
+  "colors": {
+    "paper": "#FAF8F4",
+    "ink": "#1A1917",
+    "muted": "#5E5B54",
+    "soft": "#6E6A62",
+    "rule": "#E2DDD3",
+    "grid": "#EFECE5",
+    "lane": "#F6F3EC"
+  },
+  "stroke": {
+    "hair": 0.65,
+    "thin": 0.85,
+    "default": 1.35,
+    "strong": 1.8,
+    "emphasis_factor": 1.55
+  },
+  "radius": {
+    "node": 4,
+    "tag": 2,
+    "lane": 0
+  },
+  "spacing": {
+    "grid": 4,
+    "pad": 8,
+    "gap": 16,
+    "margin": 24,
+    "title_gap": 16,
+    "legend_gap": 24,
+    "legend_item_gap": 20,
+    "legend_sample_w": 28,
+    "legend_sample_h": 14
+  },
+  "arrow": {
+    "length": 9,
+    "width": 7
+  },
+  "ribbon_opacity": 0.34,
+  "status": {
+    "confirmed": {"dash": [], "linecap": "butt", "fill": "role", "tag": null, "legend": "status.confirmed", "pptx_dash": "solid", "width_factor": 1},
+    "party_claim": {"dash": [10, 3.5, 0.1, 3.5, 0.1, 3.5], "linecap": "round", "fill": "role", "tag": "status.party_claim", "legend": "status.party_claim", "pptx_dash": "lgDashDotDot", "width_factor": 1},
+    "statement": {"dash": [6, 4], "linecap": "butt", "fill": "role", "tag": "status.statement", "legend": "status.statement", "pptx_dash": "dash", "width_factor": 1},
+    "unknown": {"dash": [0.1, 4], "linecap": "round", "fill": "role", "tag": "status.unknown", "legend": "status.unknown", "pptx_dash": "sysDot", "width_factor": 1.2},
+    "disputed": {"dash": [9, 3, 0.1, 3], "linecap": "round", "fill": "role", "tag": "status.disputed", "legend": "status.disputed", "pptx_dash": "dashDot", "width_factor": 1},
+    "inference": {"dash": [14, 6], "linecap": "butt", "fill": "role", "tag": "status.inference", "legend": "status.inference", "pptx_dash": "lgDash", "width_factor": 1},
+    "gap": {"dash": [0.1, 7], "linecap": "round", "fill": "hollow", "tag": "status.gap", "legend": "status.gap", "pptx_dash": "dot", "width_factor": 1.2}
+  },
+  "roles": {
+    "default": {"stroke": "ink", "fill": "paper", "text": "ink"},
+
+    "party.court_enforce": {"stroke": "#2E2D2A", "fill": "paper", "text": "ink", "legend": true},
+    "party.court_trial": {"stroke": "#4A4741", "fill": "paper", "text": "ink", "legend": true},
+    "party.applicant": {"stroke": "#20405C", "fill": "#F3F6F8", "text": "ink", "legend": true},
+    "party.procuratorate": {"stroke": "#55514A", "fill": "paper", "text": "ink", "legend": true},
+    "party.bank": {"stroke": "#767168", "fill": "paper", "text": "ink", "legend": true},
+    "party.police": {"stroke": "#66625A", "fill": "paper", "text": "ink", "legend": true},
+    "party.lawyer": {"stroke": "#7E786E", "fill": "paper", "text": "ink", "legend": true},
+    "party.respondent": {"stroke": "#B04E3E", "fill": "#FBF2F0", "text": "ink", "legend": true},
+    "party.third_party": {"stroke": "#857F75", "fill": "paper", "text": "ink", "legend": true},
+    "party.other": {"stroke": "#8C877E", "fill": "paper", "text": "ink", "legend": true},
+
+    "obj.case": {"stroke": "ink", "fill": "#F6F3EC", "text": "ink"},
+    "obj.asset": {"stroke": "ink", "fill": "#EFEAE0", "text": "ink", "legend": true},
+    "obj.document": {"stroke": "muted", "fill": "paper", "text": "ink"},
+    "obj.event": {"stroke": "ink", "fill": "paper", "text": "ink"},
+    "obj.relation": {"stroke": "muted", "fill": "paper", "text": "ink"},
+    "obj.amount": {"stroke": "ink", "fill": "#F3EFE7", "text": "ink"},
+    "obj.flow": {"stroke": "ink", "fill": "#C9C2B6", "text": "ink", "legend": true},
+    "obj.period": {"stroke": "ink", "fill": "#E4DDD2", "text": "ink"},
+    "obj.element": {"stroke": "ink", "fill": "#F3EFE7", "text": "ink"},
+    "obj.proposition": {"stroke": "muted", "fill": "paper", "text": "ink"},
+    "obj.evidence": {"stroke": "ink", "fill": "paper", "text": "ink"},
+    "obj.stage": {"stroke": "ink", "fill": "#F3EFE7", "text": "ink"},
+    "obj.legal_rule": {"stroke": "muted", "fill": "paper", "text": "ink"},
+    "obj.gap": {"stroke": "muted", "fill": "paper", "text": "ink"},
+
+    "title": {"stroke": "ink", "fill": "paper", "text": "ink"},
+    "subtitle": {"stroke": "muted", "fill": "paper", "text": "muted"},
+    "label": {"stroke": "ink", "fill": "paper", "text": "ink"},
+    "tag": {"stroke": "muted", "fill": "paper", "text": "muted"},
+    "tick": {"stroke": "soft", "fill": "paper", "text": "muted"},
+    "axis": {"stroke": "soft", "fill": "paper", "text": "muted"},
+    "grid": {"stroke": "grid", "fill": "paper", "text": "muted"},
+    "band": {"stroke": "soft", "fill": "paper", "text": "muted"},
+    "lane": {"stroke": "rule", "fill": "lane", "text": "muted"},
+    "lane_label": {"stroke": "rule", "fill": "paper", "text": "muted"},
+    "header": {"stroke": "rule", "fill": "lane", "text": "ink"},
+    "cell": {"stroke": "rule", "fill": "paper", "text": "ink"},
+    "connector": {"stroke": "muted", "fill": "paper", "text": "muted"},
+    "carry": {"stroke": "muted", "fill": "paper", "text": "muted"},
+    "bar.total": {"stroke": "ink", "fill": "#E6DFD3", "text": "ink"},
+    "bar.up": {"stroke": "muted", "fill": "#EFEAE0", "text": "ink"},
+    "bar.down": {"stroke": "muted", "fill": "paper", "text": "ink"},
+    "legend": {"stroke": "rule", "fill": "paper", "text": "muted"},
+    "legend.sample": {"stroke": "ink", "fill": "#EFEAE0", "text": "ink"}
+  }
+}

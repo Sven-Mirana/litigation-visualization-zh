@@ -1,0 +1,30 @@
+{
+  "note": "公开仓库 r3 原件。保留公开许可头。两个未被调用的内部历史参考脚本不随公开版分发。",
+  "production_surface": {
+    "package/client_delivery/__init__.py": "3f466e99a6b0110a5e400be7485db5e70eadd3411c48534391cdac1d74d7a8bd",
+    "package/client_delivery/delivery_ir.py": "c93726b31984938946953a491d8937437fd4410592edef5f853c31de52e676e6",
+    "package/client_delivery/html_qa.py": "5b96d728d70d2af03afc19d7869a26fda3890a2961b5068c6ae6e845a127e6a6",
+    "package/client_delivery/html_static_ledger.py": "f27fc8e82ff876af26494b0eeb67280c879838380c68fd41af367124b625ba51",
+    "package/client_delivery/html_writer.py": "48de3fe71aa225433939118844cd94936c7b36fe31196cedfea97324b8d5c1af",
+    "package/client_delivery/input_gate.py": "25f5c84f070a25e81ea7787f36ede1904c8c9abc0b38c903c856cb4aee9aacb0",
+    "package/client_delivery/pptx_writer.py": "3c4fd670f973d5d7798f66816b6e78d06e9ecaa170ca85019801b5aefd4f90f0",
+    "package/client_delivery/semantic_inventory.py": "04a998fd9a659710467703ce19af3a8a41b010e3c2aec5ecc317b041a252599d",
+    "package/client_delivery/verify.py": "89889cb57bba8344b61b5bb8b844f825c46602f69008cb1f04927662bea8be43",
+    "package/requirements-client-delivery.txt": "70fd063136e49491cdf58effd27eb00bebb31a67fc3ee3996f6ba442ef52099d",
+    "package/tools/run_client_delivery.py": "9ef5484036f8610d5a8658333001f00fc3504aea758ccacdadc834957b21d473",
+    "package/viz-engine/README-ENGINE.md": "2c4b3311cda4eb3ffee178bcd2999aaced6b6a0d04aed6f0043361a49f3b28f6",
+    "package/viz-engine/mother-build_t4.py": "244f28522958fccbeb301931fabe0d4b8b6676ebe06d6d1f7c67564128109608",
+    "package/viz-engine/mother-render_t4.py": "6447260c9f966dda4b937c17a359021e9be5eece56172c1949c5872ee81c2f49",
+    "references/contracts/artifact-manifest-v1.schema.json": "ecbebb663dd7b209f1ee28761bd97f741075570ea67f0a26563ca8ff616f76ef",
+    "references/contracts/artifact-manifest-v2.schema.json": "5fe33d0a56004d1c4f6150ed855f7d85cd6df3513e5d4c78ec17c28730c583cd",
+    "references/contracts/client-release-receipt-v1.schema.json": "6a504f25f2f62ef1d3d3c5038e46d45d78af9e2aa925efa3000483eb521314ba",
+    "references/contracts/confirmation-receipt-v1.schema.json": "0870b368497ca1b96b7568846d8b628ded2ed53e4d2e002929f86cc521c39991",
+    "references/contracts/delivery-ir-v1.schema.json": "510903dd5b843ff699fd3f8ebdd75f262293ba8cabeed182823b96d11c9a807f",
+    "references/contracts/failure-receipt-v1.schema.json": "076c0c6b556f3890eadff6786be4b0cac772a6d00fe895e6f459d120171a55bf",
+    "references/contracts/failure-receipt-v2.schema.json": "6e9b6d621221cf44900d61ee175dbaab34830ca3233abd09d3443850b596a7d0",
+    "references/contracts/render-ir-v1.schema.json": "59a14b495909783b65069cda8744fb78ddf023a34bc597bdcc3be00df9d737c6"
+  },
+  "production_surface_sha256": "255b97876e3898c12aebdf76c0f49502d5028190bf05225f71b61ee843c4541a",
+  "schema": "litviz.source-pins/v1",
+  "source_version": "2026.10.12-r3-real-case-gpl3"
+}

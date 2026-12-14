@@ -1,0 +1,6 @@
+{
+  "schema": "lv4.intent/v0.1",
+  "view_id": "client-03",
+  "type": "sankey",
+  "columns": [["P003"], ["P002"], ["P007", "P008"]]
+}

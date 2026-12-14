@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lv4.geometry/v0.1",
+  "title": "r4 自由型图几何（模型给的几何：只有坐标和引用，没有任何文字）",
+  "description": "relation/venn/flowchart/state/swimlane 五种自由型图由模型给几何，代码校验（lv4/free/validate.py），不合格改用兜底自动排版（lv4/free/fallback.py）。文字一律写成事实表引用（如 P001.label、E005.detail.date|date），或固定用语键（chrome:键，只限无记录的分区）。事实状态、颜色、线型、箭头、字号一律由代码按记录和风格令牌决定，几何里不许写（写了即按未知键拒收）。坐标单位 px，原点左上，y 向下。",
+  "type": "object",
+  "required": ["schema", "view_id", "type", "canvas", "nodes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "lv4.geometry/v0.1" },
+    "view_id": { "type": "string", "pattern": "^[a-z]+-\\d{2}$" },
+    "type": { "enum": ["relation", "venn", "flowchart", "state", "swimlane"] },
+    "canvas": {
+      "type": "object",
+      "required": ["w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "w": { "$ref": "#/$defs/size" },
+        "h": { "$ref": "#/$defs/size" }
+      }
+    },
+    "nodes": { "type": "array", "maxItems": 60, "items": { "$ref": "#/$defs/node" } },
+    "edges": { "type": "array", "maxItems": 120, "items": { "$ref": "#/$defs/edge" } },
+    "regions": { "type": "array", "maxItems": 24, "items": { "$ref": "#/$defs/region" } }
+  },
+  "$defs": {
+    "id": {
+      "description": "元素编号：无语义的编号，会原样进 SVG 元素 id、PPTX 形状名称（选择窗格看得见），所以不许夹带英文说法。写法：前缀 n/e/t/o/p/r/g/lane/set/grp/band/start/end（可带 0–3 位序号），后面可接若干段“-记录编号 / -序号 / -start / -end / -unknown”，如 n-P002、e-F002、t-E003-E007、lane-P004、band-unknown",
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^(?:n|e|t|o|p|r|g|lane|set|grp|band|start|end)[0-9]{0,3}(?:-(?:[A-Z][0-9]{3}|[0-9]{1,3}|start|end|unknown))*$"
+    },
+    "rid": { "type": "string", "pattern": "^[A-Z]\\d{3}$" },
+    "coord": { "type": "number", "minimum": -100000, "maximum": 100000 },
+    "size": { "type": "number", "exclusiveMinimum": 0, "maximum": 20000 },
+    "box": {
+      "description": "[x, y, w, h]",
+      "type": "array",
+      "prefixItems": [
+        { "$ref": "#/$defs/coord" }, { "$ref": "#/$defs/coord" }, { "$ref": "#/$defs/size" }, { "$ref": "#/$defs/size" }
+      ],
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "point": {
+      "description": "[x, y]",
+      "type": "array",
+      "prefixItems": [{ "$ref": "#/$defs/coord" }, { "$ref": "#/$defs/coord" }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "textref": {
+      "description": "文字引用：一个字段引用，或多个字段引用（多个时必须给 joiner，用 sep.* 固定连接词连起来）",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "maxItems": 4 }
+      ]
+    },
+    "joiner": { "type": "string", "pattern": "^sep\\.[a-z0-9_]+$" },
+    "node": {
+      "type": "object",
+      "required": ["id", "shape", "x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "ref": { "$ref": "#/$defs/rid", "description": "节点代表的记录；起止伪节点（shape=start/end）不写" },
+        "shape": { "enum": ["rect", "round", "ellipse", "circle", "diamond", "start", "end"] },
+        "x": { "$ref": "#/$defs/coord" },
+        "y": { "$ref": "#/$defs/coord" },
+        "w": { "$ref": "#/$defs/size" },
+        "h": { "$ref": "#/$defs/size" },
+        "role": { "type": "string", "description": "可省；写了必须等于代码按记录推出的风格角色键（如 party.respondent），不许借角色换颜色" },
+        "label_ref": { "$ref": "#/$defs/textref" },
+        "joiner": { "$ref": "#/$defs/joiner" },
+        "sublabel_ref": { "type": "string", "minLength": 1, "description": "小字副标（如日期 E003.detail.date|date），排在主文字上方" },
+        "label_box": { "$ref": "#/$defs/box", "description": "副标、主文字、状态标注词依次竖排的槽位；省略时取形状内接框" }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "ref": { "$ref": "#/$defs/rid", "description": "连线代表的记录：关系 R、资金流向 F、状态迁移事件 E；先后线、阶段顺序线、起止线不写" },
+        "from": { "$ref": "#/$defs/id" },
+        "to": { "$ref": "#/$defs/id" },
+        "points": {
+          "description": "整条折线（含两端点）；首点在起点节点边框上，末点在终点节点边框上；省略时按两节点中心连直线",
+          "type": "array",
+          "items": { "$ref": "#/$defs/point" },
+          "minItems": 2,
+          "maxItems": 40
+        },
+        "role": { "type": "string" },
+        "label_ref": { "$ref": "#/$defs/textref" },
+        "joiner": { "$ref": "#/$defs/joiner" },
+        "label_box": { "$ref": "#/$defs/box", "description": "连线文字与状态标注词竖排的槽位；省略时放在最长一段的旁边（留 6px）" }
+      }
+    },
+    "region": {
+      "type": "object",
+      "required": ["id", "x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "ref": { "$ref": "#/$defs/rid", "description": "泳道写主体 P；维恩集合写案件 C、要件 K、证据 V 或阶段 S；分组写案件、主体、阶段或要件；无记录的分隔带不写" },
+        "shape": { "enum": ["rect", "ellipse"] },
+        "x": { "$ref": "#/$defs/coord" },
+        "y": { "$ref": "#/$defs/coord" },
+        "w": { "$ref": "#/$defs/size" },
+        "h": { "$ref": "#/$defs/size" },
+        "role": { "type": "string" },
+        "label_ref": {
+          "description": "有记录的分区写字段引用；无记录的分隔带只能写 chrome:固定用语键（如 chrome:date.unknown_group）",
+          "$ref": "#/$defs/textref"
+        },
+        "joiner": { "$ref": "#/$defs/joiner" },
+        "label_box": { "$ref": "#/$defs/box" }
+      }
+    }
+  }
+}

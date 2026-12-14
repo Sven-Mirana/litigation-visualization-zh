@@ -1,0 +1,9 @@
+{
+  "schema": "lv4.intent/v0.1",
+  "view_id": "judge-03",
+  "type": "sequence",
+  "participants": ["P004", "P005", "P006", "P002"],
+  "show_doc": true,
+  "color_by": "actor",
+  "width": 712
+}

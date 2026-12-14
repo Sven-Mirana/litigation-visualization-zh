@@ -1,0 +1,8 @@
+{
+  "schema": "lv4.intent/v0.1",
+  "view_id": "client-01",
+  "type": "gantt",
+  "rows": ["T001", "T004", "E025", "T003", "T002"],
+  "as_of": "src:D012.doc_date",
+  "label_width": 240
+}

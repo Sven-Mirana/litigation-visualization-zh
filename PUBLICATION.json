@@ -1,8 +1,6 @@
 {
-  "authorization_scope": "repository update instruction only; neither this file nor that instruction is independent third-party rights proof",
   "base_branch": "main",
-  "base_commit": "e8452288f3b1a0843278ec27d1b489ce0fb35834",
-  "base_tag": "v2026.08.30-r2",
+  "base_commit": "bf21ee7d1949604be3ffe3ee912936a8103586cc",
   "excluded_authorities": [
     "automatic installation",
     "actual-case publication",
@@ -34,14 +32,13 @@
     "historical_mit_rights_preserved": true,
     "repository_default": "GPL-3.0-only"
   },
-  "public_update_base_commit": "e8452288f3b1a0843278ec27d1b489ce0fb35834",
+  "public_update_base_commit": "bf21ee7d1949604be3ffe3ee912936a8103586cc",
   "publication_receipt_authority": "external post-action remote readback bound to the exact final commit and artifact hashes; not this pre-upload source file",
   "pull_request_mode": "repository-owner-manual-upload",
   "release_state": "PREPARED-SOURCE-RELEASE",
   "repository": "Sven-Mirana/litigation-visualization-zh",
   "schema": "litigation-visualization.github-publication/v2",
   "state_scope": "pre-upload build snapshot for the current version, not a remote execution receipt",
-  "target_branch": "r3-real-case-input",
   "update_scope": {
     "actual_case_input_accepted_by_demo": false,
     "case_ref_must_be_anonymous": false,
@@ -49,16 +46,16 @@
     "demo_changed": false,
     "donor_or_viewer_code_vendored": false,
     "drawio_public_client_format": false,
+    "execution_case_visualization": true,
     "general_case_ab_layout": false,
     "prior_authorization_required": false,
-    "production_runtime_and_lock": "input gate accepts the identified data class; dependency locks unchanged",
+    "production_runtime_and_lock": "User-managed Python 3.12. Prior 07 production dependencies unchanged.",
     "real_case_input_accepted_by_production": true,
     "skillhub_upload_executed": false
   },
   "upload_actor": "repository owner, manually",
   "upload_executed": false,
   "upload_intent": true,
-  "upload_state_scope": "current r3 real-case-input update only; r2 is already merged and released",
-  "version": "2026.10.12-r3-real-case-gpl3",
+  "version": "2026.12.14-rc.6",
   "visibility": "public"
 }

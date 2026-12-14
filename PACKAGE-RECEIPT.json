@@ -1,11 +1,10 @@
 {
-  "client_release_authorized": false,
-  "file_count": 85,
-  "manifest_sha256": "29f497d1bd0d9dab10f7b8290ded3015d6c1fb309cb72f5ae59c7a6c524b5766",
-  "payload_tree_sha256": "8832f73f50869ddad6cb0ab8afb98f7b1c6ab92dab25dafc7fe8e8904666f549",
+  "file_count": 202,
+  "manifest_sha256": "495d2de95acfc55f20890f7d0103790a1614932df00c2e6dcd9051c4ca0fb2dc",
+  "payload_tree_sha256": "9baa5864252220984f5ba01725634d3b100d3f58c3857bf380d2a495cc79bcfd",
   "remote_execution_attested": false,
   "schema": "litigation-visualization.distribution-receipt/v3",
   "skillhub_uploaded": false,
-  "status": "PASS_BUILD_AND_LOCAL_TESTS",
-  "version": "2026.10.12-r3-real-case-gpl3"
+  "status": "PACKAGED_LOCALLY",
+  "version": "2026.12.14-rc.6"
 }
