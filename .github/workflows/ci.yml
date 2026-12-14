@@ -1,5 +1,4 @@
-
-name: macos-r3-release-tests
+name: macos-execution-release-tests
 
 on:
   push:
@@ -31,6 +30,16 @@ jobs:
           python -B -m unittest discover -s validation -p 'test*.py' -v 2>&1 | tee /tmp/r4-tests.log
           grep -Eq '^Ran 79 tests in ' /tmp/r4-tests.log
           grep -Eq '^OK$' /tmp/r4-tests.log
+          test -z "$(find . -name __pycache__ -o -name '*.pyc')"
+      - name: Run 100 synthetic execution tests
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+        run: |
+          set -o pipefail
+          python -B -m pip install --no-compile pytest==9.0.3
+          python -B -m pytest -q -p no:cacheprovider qa/test_rc*.py | tee "$RUNNER_TEMP/execution-tests.log"
+          grep -Eq '^100 passed(, [0-9]+ warnings?)? in ' "$RUNNER_TEMP/execution-tests.log"
           test -z "$(find . -name __pycache__ -o -name '*.pyc')"
       - name: Test isolated timeline demo in a separate environment
         env:

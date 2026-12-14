@@ -1,0 +1,9 @@
+{
+  "schema": "lv4.intent/v0.1",
+  "view_id": "judge-02",
+  "type": "trace_matrix",
+  "elements": ["K001", "K002", "K003"],
+  "propositions": ["Q001", "Q002", "Q003", "Q006", "Q004"],
+  "emphasis": ["G001"],
+  "width": 1040
+}

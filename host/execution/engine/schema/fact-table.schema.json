@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lv4.fact-table/v0.2",
+  "title": "r4 图用事实表",
+  "type": "object",
+  "required": ["schema", "case_id", "matter_label", "version", "vocab", "sources", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "enum": ["lv4.fact-table/v0.1", "lv4.fact-table/v0.2"] },
+    "case_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" },
+    "matter_label": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "version": {
+      "type": "object",
+      "required": ["label", "as_of", "frozen"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "as_of": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "frozen": { "type": "boolean" },
+        "freeze_sha256": { "type": ["string", "null"] },
+        "based_on": { "type": ["string", "null"] }
+      }
+    },
+    "vocab": {
+      "type": "object",
+      "required": ["relation_verbs", "event_actions"],
+      "additionalProperties": false,
+      "properties": {
+        "relation_verbs": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "event_actions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "date": {
+      "type": "object",
+      "required": ["value", "precision"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+        "precision": { "enum": ["day", "month", "year", "unknown"] },
+        "not_before": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+        "not_after": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["doc_id", "title", "kind", "path", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": { "type": "string", "pattern": "^D\\d{3}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["判决书", "裁定书", "决定书", "通知书", "函", "申请书", "笔录", "流水", "合同", "对账函", "证明", "分析表", "卷宗", "其他"] },
+        "case_no": { "type": ["string", "null"] },
+        "court": { "type": ["string", "null"] },
+        "doc_date": { "$ref": "#/$defs/date" },
+        "path": { "type": "string", "description": "原件路径，相对案卷根目录" },
+        "text_path": { "type": ["string", "null"], "description": "带 <!-- page: N --> 页码标记的文字稿路径，相对案卷根目录" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "pages": { "type": ["integer", "null"] },
+        "ocr": { "type": ["boolean", "null"] },
+        "in_scope": { "type": "boolean", "default": true },
+        "court_obtained": { "type": ["boolean", "null"] },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "srcref": {
+      "type": "object",
+      "required": ["doc_id", "page", "quote"],
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": { "type": "string", "pattern": "^D\\d{3}$" },
+        "page": { "type": ["integer", "null"] },
+        "quote": { "type": "string", "minLength": 1, "description": "来源页文字稿里逐字出现的片段（含 OCR 原样错字）" }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "kind", "label", "sources", "asserted_by", "verification_basis", "fact_status", "record_type", "lifecycle", "adjudication_status", "flags"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z]\\d{3}$" },
+        "kind": { "enum": ["party", "case", "document", "event", "relation", "amount", "flow", "period", "element", "proposition", "evidence", "stage", "legal_rule", "gap", "asset"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80, "description": "图上显示的文字" },
+        "short_label": { "type": ["string", "null"], "maxLength": 24, "description": "简称；用了就必须带 short_form 标记" },
+        "detail": { "type": "object", "description": "按 kind 的结构化字段，见 记录模型说明.md" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/srcref" } },
+        "asserted_by": { "type": "string", "minLength": 1 },
+        "verification_basis": { "enum": ["文书原文", "律师本人陈述", "团队分析表", "推算", "法条原文", "法院调取、律师留档"] },
+        "fact_status": { "enum": ["confirmed", "disputed", "unknown"] },
+        "record_type": { "enum": ["fact", "source_statement", "inference", "legal_rule"] },
+        "lifecycle": { "enum": ["current", "superseded", "not_applicable"] },
+        "adjudication_status": { "enum": ["not_adjudicated", "party_admission", "procedurally_disputed", "judicially_determined"] },
+        "adjudication_refs": { "type": "array", "items": { "type": "string" } },
+        "support_refs": { "type": "array", "items": { "type": "string" } },
+        "conflict_refs": { "type": "array", "items": { "type": "string" } },
+        "context_refs": { "type": "array", "items": { "type": "string" } },
+        "gap_reason": { "type": ["string", "null"] },
+        "stage_key": { "type": ["string", "null"] },
+        "case_ref": { "type": ["string", "null"], "pattern": "^C\\d{3}$" },
+        "flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["ocr_corrected", "short_form", "lawyer_statement", "date_approx", "needs_confirmation", "derived_value", "cross_case", "privacy_minimized", "court_obtained", "privacy_restricted"] }
+        },
+        "confirm_note": { "type": ["string", "null"] },
+        "confirmed_by_root": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}

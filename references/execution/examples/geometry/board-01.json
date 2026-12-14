@@ -1,0 +1,26 @@
+{
+  "schema": "lv4.geometry/v0.1",
+  "view_id": "board-01",
+  "type": "relation",
+  "canvas": {"w": 880, "h": 500},
+  "nodes": [
+    {"id": "n-P001", "ref": "P001", "shape": "rect", "x": 40, "y": 40, "w": 160, "h": 72, "label_ref": "P001.label", "sublabel_ref": "P001.detail.role"},
+    {"id": "n-P009", "ref": "P009", "shape": "rect", "x": 360, "y": 40, "w": 160, "h": 72, "label_ref": "P009.label", "sublabel_ref": "P009.detail.role"},
+    {"id": "n-P003", "ref": "P003", "shape": "rect", "x": 40, "y": 200, "w": 160, "h": 72, "label_ref": "P003.label", "sublabel_ref": "P003.detail.role"},
+    {"id": "n-P002", "ref": "P002", "shape": "rect", "x": 360, "y": 200, "w": 160, "h": 72, "label_ref": "P002.label", "sublabel_ref": "P002.detail.role"},
+    {"id": "n-P007", "ref": "P007", "shape": "rect", "x": 680, "y": 200, "w": 160, "h": 72, "label_ref": "P007.label", "sublabel_ref": "P007.detail.role"},
+    {"id": "n-P008", "ref": "P008", "shape": "rect", "x": 680, "y": 380, "w": 160, "h": 72, "label_ref": "P008.label", "sublabel_ref": "P008.detail.role"},
+    {"id": "n-P011", "ref": "P011", "shape": "rect", "x": 40, "y": 380, "w": 160, "h": 72, "label_ref": "P011.label", "sublabel_ref": "P011.detail.role"}
+  ],
+  "edges": [
+    {"id": "e-R001", "ref": "R001", "from": "n-P001", "to": "n-P003", "points": [[120, 112], [120, 200]], "label_ref": "R001.detail.verb", "label_box": [128, 146, 64, 20]},
+    {"id": "e-R005", "ref": "R005", "from": "n-P001", "to": "n-P009", "points": [[200, 76], [360, 76]], "label_ref": "R005.detail.verb", "label_box": [248, 48, 64, 20]},
+    {"id": "e-R002", "ref": "R002", "from": "n-P002", "to": "n-P003", "points": [[360, 220], [200, 220]], "label_ref": "R002.detail.verb", "label_box": [260, 194, 40, 20]},
+    {"id": "e-R003", "ref": "R003", "from": "n-P002", "to": "n-P003", "points": [[360, 252], [200, 252]], "label_ref": "R003.detail.verb", "label_box": [260, 258, 40, 20]},
+    {"id": "e-F002", "ref": "F002", "from": "n-P002", "to": "n-P007", "points": [[520, 220], [680, 220]], "label_ref": "F002.label", "label_box": [526, 175, 148, 39]},
+    {"id": "e-R006", "ref": "R006", "from": "n-P007", "to": "n-P002", "points": [[680, 252], [520, 252]], "label_ref": "R006.detail.verb", "label_box": [526, 258, 148, 38]},
+    {"id": "e-F003", "ref": "F003", "from": "n-P002", "to": "n-P008", "points": [[480, 272], [480, 404], [680, 404]], "label_ref": "F003.label", "label_box": [526, 359, 148, 39]},
+    {"id": "e-R008", "ref": "R008", "from": "n-P002", "to": "n-P008", "points": [[420, 272], [420, 428], [680, 428]], "label_ref": "R008.detail.verb", "label_box": [526, 434, 60, 38]},
+    {"id": "e-F004", "ref": "F004", "from": "n-P011", "to": "n-P002", "points": [[200, 416], [380, 416], [380, 272]], "label_ref": "F004.label", "label_box": [206, 370, 164, 39]}
+  ]
+}

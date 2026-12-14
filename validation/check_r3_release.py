@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '2026.10.12-r3-real-case-gpl3'
+VERSION = '2026.12.14-rc.6'
 IR_SHA256 = '9a5d162d532133c32877bc32c2d5add9ada348f3ff971b61e3c1424f3123b894'
 EXCLUDED_SEAL = {'PACKAGE-MANIFEST.json', 'PACKAGE-RECEIPT.json', 'SHA256SUMS.txt'}
 
@@ -66,6 +66,14 @@ def main():
     require(not set(production) & set(patched), 'production-binding-overlap')
     require(all(files.get(p) == h for p,h in production.items()), 'production-baseline-drift')
     require(all(files.get(p) == v['r3_sha256'] for p,v in patched.items()), 'r3-patch-drift')
+    for key, path, group, count in (
+        ('execution_pins', 'host/execution/EXEC-PINS.json', 'files', 87),
+        ('production_pins', 'host/SOURCE-PINS.json', 'production_surface', 22),
+    ):
+        require(source['rc6_update'][key] == files[path], 'source-binding:' + key)
+        entries = json.loads((ROOT / path).read_text(encoding='utf-8'))[group]
+        require(len(entries) == count, 'pinned-count:' + key)
+        require(all(files.get(k) == v for k, v in entries.items()), 'pinned-bytes:' + key)
     skill = (ROOT / 'SKILL.md').read_text(encoding='utf-8')
     require('identified' in skill and '无需事先授权' in skill, 'real-case-acceptance-doc')
     gate = (ROOT / 'package/client_delivery/input_gate.py').read_text(encoding='utf-8')

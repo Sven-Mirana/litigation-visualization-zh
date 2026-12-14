@@ -1,0 +1,32 @@
+{
+  "schema": "lv4.geometry/v0.1",
+  "view_id": "judge-04",
+  "type": "swimlane",
+  "canvas": {"w": 708, "h": 781},
+  "nodes": [
+    {"id": "n-E003", "ref": "E003", "shape": "rect", "x": 40, "y": 77, "w": 188, "h": 56, "label_ref": "E003.label", "sublabel_ref": "E003.detail.date|date"},
+    {"id": "n-E007", "ref": "E007", "shape": "rect", "x": 40, "y": 169, "w": 188, "h": 56, "label_ref": "E007.label", "sublabel_ref": "E007.detail.date|date"},
+    {"id": "n-E009", "ref": "E009", "shape": "rect", "x": 40, "y": 261, "w": 188, "h": 56, "label_ref": "E009.label", "sublabel_ref": "E009.detail.date|date"},
+    {"id": "n-E010", "ref": "E010", "shape": "rect", "x": 40, "y": 353, "w": 188, "h": 56, "label_ref": "E010.label", "sublabel_ref": "E010.detail.date|date"},
+    {"id": "n-E012", "ref": "E012", "shape": "rect", "x": 40, "y": 445, "w": 188, "h": 80, "label_ref": "E012.label", "sublabel_ref": "E012.detail.date|date"},
+    {"id": "n-E013", "ref": "E013", "shape": "rect", "x": 260, "y": 445, "w": 188, "h": 56, "label_ref": "E013.label", "sublabel_ref": "E013.detail.date|date"},
+    {"id": "n-E016", "ref": "E016", "shape": "rect", "x": 260, "y": 561, "w": 188, "h": 56, "label_ref": "E016.label", "sublabel_ref": "E016.detail.date|date"},
+    {"id": "n-E017", "ref": "E017", "shape": "rect", "x": 480, "y": 561, "w": 188, "h": 56, "label_ref": "E017.label", "sublabel_ref": "E017.detail.date|date"},
+    {"id": "n-E019", "ref": "E019", "shape": "rect", "x": 40, "y": 653, "w": 188, "h": 80, "label_ref": "E019.label", "sublabel_ref": "E019.detail.date|date"}
+  ],
+  "edges": [
+    {"id": "t-E003-E007", "from": "n-E003", "to": "n-E007", "points": [[134, 133], [134, 169]]},
+    {"id": "t-E007-E009", "from": "n-E007", "to": "n-E009", "points": [[134, 225], [134, 261]]},
+    {"id": "t-E009-E010", "from": "n-E009", "to": "n-E010", "points": [[134, 317], [134, 353]]},
+    {"id": "t-E010-E012", "from": "n-E010", "to": "n-E012", "points": [[134, 409], [134, 445]]},
+    {"id": "t-E012-E013", "from": "n-E012", "to": "n-E013", "points": [[228, 473], [260, 473]]},
+    {"id": "t-E013-E016", "from": "n-E013", "to": "n-E016", "points": [[354, 501], [354, 561]]},
+    {"id": "t-E016-E017", "from": "n-E016", "to": "n-E017", "points": [[448, 589], [480, 589]]},
+    {"id": "t-E017-E019", "from": "n-E017", "to": "n-E019", "points": [[574, 617], [574, 635], [134, 635], [134, 653]]}
+  ],
+  "regions": [
+    {"id": "lane-P004", "ref": "P004", "shape": "rect", "x": 24, "y": 24, "w": 220, "h": 733, "label_ref": "P004.label", "label_box": [32, 32, 204, 21]},
+    {"id": "lane-P005", "ref": "P005", "shape": "rect", "x": 244, "y": 24, "w": 220, "h": 733, "label_ref": "P005.label", "label_box": [252, 32, 204, 21]},
+    {"id": "lane-P006", "ref": "P006", "shape": "rect", "x": 464, "y": 24, "w": 220, "h": 733, "label_ref": "P006.label", "label_box": [472, 32, 204, 21]}
+  ]
+}

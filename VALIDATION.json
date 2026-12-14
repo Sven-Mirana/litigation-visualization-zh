@@ -1,55 +1,12 @@
 {
-  "actual_public_demo_cli": {
-    "all_artifact_bytes_equal_approved_r2": true,
-    "artifact_count": 7,
-    "drawio_native_objects": 51,
-    "drawio_native_pages": 3,
-    "exit_code": 0
-  },
-  "current_validation_boundary": "Production regression (including live Chrome screen/print checks), exact approved demo bytes and one fictional identified-case run; the historical renderer geometry audit is not rerun.",
-  "demo_tests": {
-    "command": "python -B -m unittest discover -s package/tests -p test_timeline_demo.py -v",
-    "errors": 0,
-    "failed": 0,
-    "passed": 15,
-    "skipped": 0
-  },
-  "environments": {
-    "demo": "separate venv with the pinned requirements-timeline-demo.txt versions",
-    "production": "Python 3.12 with the pinned requirements-client-delivery.txt versions"
-  },
-  "fresh_external_environments": false,
+  "execution_tests": 100,
   "git_remote_actions_attested": false,
-  "limits": {
-    "arbitrary_or_real_case_demo_input": false,
-    "client_court_release_authorized": false,
-    "general_drawio_conversion": false,
-    "linux_windows_tested": false,
-    "wps_powerpoint_drawio_desktop_manual_roundtrip_tested": false
-  },
-  "platform": "macOS arm64, Python 3.12.10",
-  "production_tests": {
-    "command": "python -B -m unittest discover -s validation -p 'test*.py' -v",
-    "errors": 0,
-    "failed": 0,
-    "live_chrome_screen_print_checks": true,
-    "passed": 79,
-    "skipped": 0
-  },
-  "real_case_production_cli": {
-    "case": "fictional identified-style sample written from the documented input format",
-    "data_class": "identified",
-    "exit_code": 0,
-    "identifiers_rendered_unmasked": true,
-    "requested": [
-      "pptx",
-      "html"
-    ],
-    "tampered_frozen07_exit_code": 3,
-    "tampered_output_committed": false
-  },
-  "schema": "litigation-visualization.release-tests/v1",
-  "skillhub_uploaded": false,
+  "native_windows_tested": false,
+  "platform": "macOS arm64, Python 3.12",
+  "production_tests": 79,
+  "schema": "litigation-visualization.release-tests/v2",
+  "scope": "Synthetic cases and local test runs. See .github/workflows/ci.yml for the suites.",
   "status": "PASS",
-  "version": "2026.10.12-r3-real-case-gpl3"
+  "timeline_demo_tests": 15,
+  "version": "2026.12.14-rc.6"
 }

@@ -39,9 +39,9 @@
       "upstream_sha256": "6f9cd2a4ac3d9389177a2c5bc060fb646fde6dacb75494af9333e37d0a8bceee"
     },
     {
-      "change": "historical MIT-derived documentation updated for isolated fixed r2 demo",
+      "change": "Updated skill and usage documentation",
       "current_hash_binding": "final PACKAGE-MANIFEST.json and SHA256SUMS.txt",
-      "current_sha256": "927ce4b9ab6b37ad9c3ab26e2293f0522b07a55dbe6f4416c0505ea152229029",
+      "current_sha256": "25c3c7f6097f6d165d7ade0795f517cc944b89ab4294f9b546bdcd26bd08f38f",
       "modifications_license": "GPL-3.0-only",
       "original_portions_license": "MIT",
       "path": "README.md",
@@ -50,9 +50,9 @@
       "upstream_sha256": "992b43d385824238ff9a298dfb36677552fbd857c42ecc76cf5df5f1d9c639b3"
     },
     {
-      "change": "historical MIT-derived documentation updated for isolated fixed r2 demo",
+      "change": "Updated skill and usage documentation",
       "current_hash_binding": "final PACKAGE-MANIFEST.json and SHA256SUMS.txt",
-      "current_sha256": "87994ab3b28f26ab81254838405e2b47009ab5bdcd496ab3ad75ae39d4840376",
+      "current_sha256": "411dfe8a8d9f3d07642bc873981879bdcfb88e88e600295b8a35807ffeb704f1",
       "modifications_license": "GPL-3.0-only",
       "original_portions_license": "MIT",
       "path": "SKILL.md",
@@ -61,8 +61,8 @@
       "upstream_sha256": "d6cea49ebd0e0221af80c9eab0fe2f6988bf350bd1c4821dcef84494bbc09e3d"
     },
     {
-      "change": "rewritten from historical MIT documentation",
-      "current_sha256": "92a7f4c5ec682530a206f19ecb66013bf8203cc0dad250de9673c991aecde30c",
+      "change": "Updated skill and usage documentation",
+      "current_sha256": "d2e5af3a72c89c8f87a631ba4e31a2f74710e0fd6791016636feafa0e67d7153",
       "modifications_license": "GPL-3.0-only",
       "original_portions_license": "MIT",
       "path": "package/README.md",
@@ -70,9 +70,9 @@
       "upstream_sha256": "992b43d385824238ff9a298dfb36677552fbd857c42ecc76cf5df5f1d9c639b3"
     },
     {
-      "change": "historical MIT-derived documentation updated for isolated fixed r2 demo",
+      "change": "Updated skill and usage documentation",
       "current_hash_binding": "final PACKAGE-MANIFEST.json and SHA256SUMS.txt",
-      "current_sha256": "49085d845dec8d04e27fdc5236f5da7f066b738428da826dd81bd902e8be8ad2",
+      "current_sha256": "af920e37e53bd54774e753eaab5efda2ded40b50c6d7bb067eaa85b9322352be",
       "modifications_license": "GPL-3.0-only",
       "original_portions_license": "MIT",
       "path": "package/SKILL.md",
@@ -156,6 +156,11 @@
       "change": "R4 and r2-demo public-release metadata; internal formal-installation governance is excluded",
       "license": "GPL-3.0-only",
       "scope": "root publication, governance, and checksum metadata"
+    },
+    {
+      "change": "Portable entry, execution workflows and synthetic examples",
+      "license": "GPL-3.0-only, preserving third-party notices",
+      "scope": "host/ and references/execution/"
     }
   ],
   "historical_public_release": {
@@ -167,9 +172,7 @@
     "tag": "v2026.07.28",
     "tracked_file_count": 93
   },
-  "license_rule": "unmodified historical components remain MIT; original portions of modified historical files retain MIT notice; R4, r2-demo and r3 modifications, new code, and combined modified files are distributed under GPL-3.0-only",
-  "package_license": "GPL-3.0-only",
-  "public_update_base": {
+  "historical_r3_base": {
     "commit": "e8452288f3b1a0843278ec27d1b489ce0fb35834",
     "demo_runtime_scope": "package/timeline_demo/r2_engine/ only",
     "donor_repository_code_copied": false,
@@ -179,8 +182,11 @@
     "profile": "existing R4 public subset, not a formal installation tree",
     "repository": "Sven-Mirana/litigation-visualization-zh"
   },
-  "release_state": "LOCAL-R3-REAL-CASE-UPDATE-PENDING-USER-UPLOAD",
+  "license_rule": "unmodified historical components remain MIT; original portions of modified historical files retain MIT notice; R4, r2-demo and r3 modifications, new code, and combined modified files are distributed under GPL-3.0-only",
+  "package_license": "GPL-3.0-only",
+  "release_state": "LOCAL-SOURCE-PACKAGE",
   "schema": "litigation-visualization.public-license-provenance/v2",
+  "source_commit": "bf21ee7d1949604be3ffe3ee912936a8103586cc",
   "state_scope": "pre-upload build snapshot for this version; external remote readback is the publication authority",
   "synthetic_fixture_only": true,
   "third_party_dependencies": {
@@ -193,5 +199,5 @@
   "third_party_dependencies_vendored": false,
   "upload_executed": false,
   "upload_intent": true,
-  "version": "2026.10.12-r3-real-case-gpl3"
+  "version": "2026.12.14-rc.6"
 }

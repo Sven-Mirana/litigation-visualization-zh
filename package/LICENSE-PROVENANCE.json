@@ -37,17 +37,17 @@
       "upstream_sha256": "6f9cd2a4ac3d9389177a2c5bc060fb646fde6dacb75494af9333e37d0a8bceee"
     },
     {
-      "change": "modified documentation",
-      "current_sha256": "92a7f4c5ec682530a206f19ecb66013bf8203cc0dad250de9673c991aecde30c",
+      "change": "Updated skill and usage documentation",
+      "current_sha256": "d2e5af3a72c89c8f87a631ba4e31a2f74710e0fd6791016636feafa0e67d7153",
       "modifications_license": "GPL-3.0-only",
       "original_portions_license": "MIT",
       "path": "README.md",
       "upstream_sha256": "992b43d385824238ff9a298dfb36677552fbd857c42ecc76cf5df5f1d9c639b3"
     },
     {
-      "change": "historical MIT-derived documentation updated for isolated fixed r2 demo",
+      "change": "Updated skill and usage documentation",
       "current_hash_binding": "final root PACKAGE-MANIFEST.json and SHA256SUMS.txt",
-      "current_sha256": "49085d845dec8d04e27fdc5236f5da7f066b738428da826dd81bd902e8be8ad2",
+      "current_sha256": "af920e37e53bd54774e753eaab5efda2ded40b50c6d7bb067eaa85b9322352be",
       "modifications_license": "GPL-3.0-only",
       "original_portions_license": "MIT",
       "path": "SKILL.md",
@@ -135,12 +135,13 @@
   "package_license": "GPL-3.0-only",
   "production_runtime_and_lock": "R4 runtime except the r3 input-gate change; dependency locks unchanged",
   "public_update_base_commit": "e8452288f3b1a0843278ec27d1b489ce0fb35834",
-  "release_state": "LOCAL-R3-REAL-CASE-UPDATE-PENDING-USER-UPLOAD",
+  "release_state": "LOCAL-SOURCE-PACKAGE",
   "schema": "litigation-visualization.package-license-provenance/v2",
+  "source_commit": "bf21ee7d1949604be3ffe3ee912936a8103586cc",
   "state_scope": "pre-upload build snapshot for this version; external remote readback is the publication authority",
   "synthetic_fixture_only": true,
   "third_party_dependencies_vendored": false,
   "upload_executed": false,
   "upload_intent": true,
-  "version": "2026.10.12-r3-real-case-gpl3"
+  "version": "2026.12.14-rc.6"
 }

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lv4.selection/v0.1",
+  "title": "r4 选图清单（按蒋勇“受众→理解障碍→核心要素→图型”）",
+  "type": "object",
+  "required": ["schema", "case_id", "fact_table_version", "audiences"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "lv4.selection/v0.1" },
+    "case_id": { "type": "string" },
+    "fact_table_version": { "type": "string" },
+    "audiences": {
+      "type": "object",
+      "required": ["judge", "client", "board"],
+      "additionalProperties": false,
+      "properties": {
+        "judge": { "$ref": "#/$defs/audience" },
+        "client": { "$ref": "#/$defs/audience" },
+        "board": { "$ref": "#/$defs/audience" }
+      }
+    }
+  },
+  "$defs": {
+    "audience": {
+      "type": "object",
+      "required": ["who", "task", "views", "text_only"],
+      "additionalProperties": false,
+      "properties": {
+        "who": { "type": "string", "description": "具体给谁看，如：示例区人民法院刑事审判庭承办法官" },
+        "task": { "type": "string", "description": "这一版要帮他完成什么任务" },
+        "views": { "type": "array", "items": { "$ref": "#/$defs/view" } },
+        "text_only": {
+          "type": "array",
+          "description": "判断后决定只用文字或表格、不画图的内容",
+          "items": { "type": "object", "required": ["topic", "reason"], "properties": { "topic": { "type": "string" }, "reason": { "type": "string" } } }
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "required": ["view_id", "type", "title_ref", "one_sentence_task", "barrier", "core_element", "why_not_text", "record_ids", "excluded"],
+      "additionalProperties": false,
+      "properties": {
+        "view_id": { "type": "string", "pattern": "^[a-z]+-\\d{2}$" },
+        "type": { "enum": ["timeline", "gantt", "sequence", "relation", "orgchart", "venn", "sankey", "waterfall", "trace_matrix", "flowchart", "state", "swimlane"] },
+        "title_ref": { "type": "string", "description": "图标题也必须来自事实表或固定标题词表，这里写记录编号或 TITLE:词表键" },
+        "one_sentence_task": { "type": "string", "description": "这张图帮谁完成什么任务（蒋勇完成标准）" },
+        "barrier": { "type": "string", "description": "不画图时受众会卡在哪里" },
+        "core_element": { "enum": ["时间", "关系", "流向", "数据", "程序", "争点", "空间"] },
+        "why_not_text": { "type": "string" },
+        "record_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "emphasis": { "type": "array", "items": { "type": "string" } },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["record_ids", "reason"],
+            "properties": {
+              "record_ids": { "type": "array", "items": { "type": "string" } },
+              "reason": { "enum": ["与目的无关", "另图承载", "受众不宜", "来源不足", "superseded", "not_applicable"] },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

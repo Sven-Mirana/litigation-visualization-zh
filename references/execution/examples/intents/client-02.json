@@ -1,0 +1,7 @@
+{
+  "schema": "lv4.intent/v0.1",
+  "view_id": "client-02",
+  "type": "waterfall",
+  "end": "M005",
+  "emphasis": ["M005"]
+}

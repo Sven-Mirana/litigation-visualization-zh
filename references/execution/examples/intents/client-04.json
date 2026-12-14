@@ -1,0 +1,9 @@
+{
+  "schema": "lv4.intent/v0.1",
+  "view_id": "client-04",
+  "type": "orgchart",
+  "mode": "asset",
+  "edge_text": "minimal",
+  "tiers": [["C002"], ["A001"], ["C004", "C005"]],
+  "emphasis": ["A001"]
+}

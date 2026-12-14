@@ -1,0 +1,17 @@
+{
+  "schema": "lv4.geometry/v0.1",
+  "view_id": "board-02",
+  "type": "venn",
+  "canvas": {"w": 940, "h": 760},
+  "nodes": [
+    {"id": "n-P001", "ref": "P001", "shape": "rect", "x": 414.0, "y": 130.0, "w": 112, "h": 40, "label_ref": "P001.label"},
+    {"id": "n-P003", "ref": "P003", "shape": "rect", "x": 414.0, "y": 182.0, "w": 112, "h": 40, "label_ref": "P003.label"},
+    {"id": "n-P002", "ref": "P002", "shape": "rect", "x": 580.0, "y": 395.0, "w": 72, "h": 40, "label_ref": "P002.label"},
+    {"id": "n-P006", "ref": "P006", "shape": "rect", "x": 398.0, "y": 551.0, "w": 144, "h": 40, "label_ref": "P006.label"}
+  ],
+  "regions": [
+    {"id": "set-C002", "ref": "C002", "shape": "ellipse", "x": 134.0, "y": 41.0, "w": 448.0, "h": 448.0, "label_ref": "C002.label", "label_box": [230.0, 11.0, 232, 22]},
+    {"id": "set-C003", "ref": "C003", "shape": "ellipse", "x": 358.0, "y": 41.0, "w": 448.0, "h": 448.0, "label_ref": "C003.label", "label_box": [478.0, 11.0, 248, 22]},
+    {"id": "set-C005", "ref": "C005", "shape": "ellipse", "x": 246.0, "y": 235.0, "w": 448.0, "h": 448.0, "label_ref": "C005.label", "label_box": [346.0, 691.0, 248, 22]}
+  ]
+}

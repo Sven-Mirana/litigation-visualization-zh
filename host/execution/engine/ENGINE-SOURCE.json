@@ -1,0 +1,21 @@
+{
+  "engine": "lv4",
+  "version": "0.3.0",
+  "source_commit": "a495814ce982ea71e3b7e3791014a234721ab590",
+  "files": 43,
+  "tree_sha256": "11c35ed6546c024403ee9752a381187f6a498ea127a02a7eb493ffc3b0a6ffe9",
+  "plugin_patch": {
+    "by": "litigation-visualization-native 1.0.0-rc.6（Windows 试跑）",
+    "files_changed": [
+      "lv4/registry.py",
+      "lv4/cli.py",
+      "lv4/export.py"
+    ],
+    "files_added": [
+      "lv4/_win.py"
+    ],
+    "what": "Windows 兼容：案件锁、目录 fsync、只读冻结件、目录替换、Chrome/Edge 发现与 Job Object 进程管理、PE 版本号；POSIX 分支行为不变",
+    "files": 44,
+    "tree_sha256": "1eb0fb383e87a69ec0a8226ffb83d1fd78ac0d160b52cbb4767b342623bbef46"
+  }
+}
